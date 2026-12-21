@@ -70,6 +70,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
       <a class="icon-btn" href="#/" aria-label="Back to your dances">${icon('chevron-left')}</a>
       <h1 class="top-title">${esc(dance.title)}</h1>
       <button class="pill tv-pill" hidden>${icon('tv')}<span>On TV</span></button>
+      <button class="icon-btn fs-btn" data-act="fullscreen" aria-label="Full screen">${icon('maximize')}</button>
       <button class="icon-btn" data-act="menu" aria-label="Dance options">${icon('ellipsis')}</button>
     </header>
     <div class="side">
@@ -311,7 +312,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     const lp = state.loop;
     const gap = settings.get('loopGap');
     const wantCount = settings.get('loopCountIn') && settings.get('countIn');
-    if (!gap && !wantCount) { v.currentTime = lp.a; return; }
+    if (!gap && !wantCount) { v.currentTime = lp.a; if (v.paused) v.play().catch(() => {}); return; }
     v.pause();
     v.currentTime = lp.a;
     state.loopWaiting = true;
@@ -508,6 +509,17 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     if (state.rec && state.rec.phase === 'rec') $(el, '.rec-time').textContent = fmtTime((performance.now() - state.rec.recorder.startedAt) / 1000);
   }
 
+  // Loop back at B, or handle the end of the dance. B at the very end of the
+  // video is checked a little early, before the browser stops the video.
+  function checkEnds(t) {
+    const lp = state.loop;
+    if (lp && lp.on && t >= Math.min(lp.b, dance.trimOut - 0.04)) handleLoopEnd();
+    else if (t >= dance.trimOut - 0.02) {
+      if (settings.get('atEnd') === 'restart') v.currentTime = dance.trimIn;
+      else { v.pause(); v.currentTime = dance.trimOut; }
+    } else if (t < dance.trimIn - 0.1) v.currentTime = dance.trimIn;
+  }
+
   let raf = 0;
   function frame() {
     raf = requestAnimationFrame(frame);
@@ -516,13 +528,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
       const recording = state.rec && state.rec.phase === 'rec';
       if (recording) {
         if (t >= Math.min(state.rec.end, dance.trimOut) - 0.02) stopTake();
-      } else if (!state.rec) {
-        if (state.loop && state.loop.on && t >= state.loop.b) handleLoopEnd();
-        else if (t >= dance.trimOut - 0.02) {
-          if (settings.get('atEnd') === 'restart') v.currentTime = dance.trimIn;
-          else { v.pause(); v.currentTime = dance.trimOut; }
-        } else if (t < dance.trimIn - 0.1) v.currentTime = dance.trimIn;
-      }
+      } else if (!state.rec) checkEnds(t);
       clock.tick();
       paint();
     }
@@ -530,6 +536,15 @@ export async function mountDance(root, { id, tab = 'practice' }) {
   }
 
   v.addEventListener('play', paintPlay);
+  v.addEventListener('timeupdate', () => {
+    if (!v.paused && !v.seeking && !state.trimming && !state.rec) checkEnds(v.currentTime);
+  });
+  // If the video still reaches its natural end, carry on with the loop or the restart setting.
+  v.addEventListener('ended', () => {
+    if (state.rec || state.trimming) return;
+    if (state.loop && state.loop.on) handleLoopEnd();
+    else if (settings.get('atEnd') === 'restart') { v.currentTime = dance.trimIn; v.play().catch(() => {}); }
+  });
   v.addEventListener('pause', () => { paintPlay(); sendTv(true); });
   v.addEventListener('playing', () => sendTv(true));
   v.addEventListener('seeked', () => { state.lastCount = null; paint(); });
@@ -985,11 +1000,40 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     ]);
   }
 
+  /* ---------- Full screen ---------- */
+
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function toggleFullscreen() {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      Promise.resolve(req.call(el, { navigationUI: 'hide' })).catch(() => toast('Full screen was blocked. Try again.'));
+    } else if (v.webkitEnterFullscreen) {
+      // iPhone: only the video itself can go full screen. Loops keep running.
+      v.webkitEnterFullscreen();
+      toast('Loops keep running. Mirror and counts show again when you leave full screen.', { timeout: 5000 });
+    } else toast('This browser cannot go full screen. Add DanceZen to your home screen instead.');
+  }
+  function paintFullscreen() {
+    const on = !!fsEl();
+    const b = $(el, '.fs-btn');
+    b.innerHTML = icon(on ? 'minimize' : 'maximize');
+    b.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+    el.classList.toggle('is-full', on);
+  }
+  document.addEventListener('fullscreenchange', paintFullscreen);
+  document.addEventListener('webkitfullscreenchange', paintFullscreen);
+  cleanups.push(() => {
+    document.removeEventListener('fullscreenchange', paintFullscreen);
+    document.removeEventListener('webkitfullscreenchange', paintFullscreen);
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  });
+
   function openShortcuts() {
     const rows = [
       ['Space', 'Play or pause'], ['← →', 'Back or forward one beat'], ['Shift ← →', 'One eight'], ['Home', 'Go to the start'],
       ['[ ]', 'Set loop A or B here'], ['L', 'Loop on or off'], ['M', 'Mirror'], ['- =', 'Slower or faster'],
-      ['C', 'Click on or off'], ['V', 'Camera on or off'], ['R', 'Record, or stop'], ['?', 'This list'],
+      ['F', 'Full screen'], ['C', 'Click on or off'], ['V', 'Camera on or off'], ['R', 'Record, or stop'], ['?', 'This list'],
     ];
     sheet({ title: 'Keyboard shortcuts', body: `<dl class="keys">${rows.map(([k, d]) => `<div><dt><kbd>${esc(k)}</kbd></dt><dd>${esc(d)}</dd></div>`).join('')}</dl>` });
   }
@@ -1004,6 +1048,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     const act = b.dataset.act;
     switch (act) {
       case 'menu': openMenu(); break;
+      case 'fullscreen': toggleFullscreen(); break;
       case 'play': togglePlay(); break;
       case 'back': skip(-1); break;
       case 'fwd': skip(1); break;
@@ -1067,6 +1112,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     else if (k === '[') { if (!state.loop) state.loop = makeLoop(); state.loop.a = Math.min(v.currentTime, state.loop.b - 0.2); renderLoop(); }
     else if (k === ']') { if (!state.loop) state.loop = makeLoop(); state.loop.b = Math.max(v.currentTime, state.loop.a + 0.2); renderLoop(); }
     else if (k === 'l' || k === 'L') toggleLoop();
+    else if (k === 'f' || k === 'F') toggleFullscreen();
     else if (k === 'm' || k === 'M') $(deck, '[data-act=mirror]').click();
     else if (k === 'c' || k === 'C') { settings.set('click', !settings.get('click')); unlockAudio(); paintTools(); toast(settings.get('click') ? 'Click on' : 'Click off', { timeout: 1200 }); }
     else if (k === 'v' || k === 'V') setCamera(!state.camOn);

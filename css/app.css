@@ -193,6 +193,8 @@ kbd { font: inherit; font-size: 14px; font-weight: 650; padding: 3px 8px; border
 
 /* ---------- Dance screen layout ---------- */
 
+.dance:fullscreen { background: var(--floor); }
+.dance:-webkit-full-screen { background: var(--floor); width: 100%; }
 .dance {
   height: 100dvh; display: grid; grid-template-columns: 100%;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;

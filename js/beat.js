@@ -49,7 +49,8 @@ export function rangeLabel(d, a, b) {
   if (!hasBeat(d)) return `${fmtTime(a - d.trimIn)} to ${fmtTime(b - d.trimIn)}`;
   const onOne = (t) => { const bi = beatIndex(d, t); return Math.abs(bi / 8 - Math.round(bi / 8)) * 8 < 0.1; };
   const name = (e) => (e === 0 ? 'Intro' : String(e));
-  if (onOne(a) && onOne(b)) {
+  const atEnd = (t) => t >= d.trimOut - 0.05;
+  if (onOne(a) && (onOne(b) || atEnd(b))) {
     const ea = countAt(d, a).eight;
     const eb = countAt(d, b - 0.01).eight;
     return ea === eb ? (ea === 0 ? 'Intro' : `Eight ${ea}`) : `Eights ${name(ea)} to ${name(eb)}`;
