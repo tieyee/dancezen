@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: DanceZen",
+  "extensions": {
+    "colorMeta": {
+      "floor": { "role": "neutral", "displayName": "Marley Floor", "canonical": "#121114", "tonalRamp": ["#0a090b", "#121114", "#1b1a1e", "#242328", "#302f35", "#4a4850", "#8d877e", "#f4efe7"] },
+      "panel": { "role": "neutral", "displayName": "Charcoal Panel", "canonical": "#1b1a1e", "tonalRamp": ["#0a090b", "#121114", "#1b1a1e", "#242328", "#2c2b31", "#302f35", "#4a4850", "#6a6770"] },
+      "panel-2": { "role": "neutral", "displayName": "Charcoal Panel 2", "canonical": "#242328" },
+      "panel-3": { "role": "neutral", "displayName": "Charcoal Panel 3", "canonical": "#302f35" },
+      "stage-black": { "role": "neutral", "displayName": "Stage Black", "canonical": "#000000" },
+      "text": { "role": "neutral", "displayName": "Chalk", "canonical": "#f4efe7", "tonalRamp": ["#3a3733", "#5a5650", "#8d877e", "#a39c92", "#b5aea4", "#d2ccc3", "#f4efe7", "#fff8ee"] },
+      "text-2": { "role": "neutral", "displayName": "Dust", "canonical": "#b5aea4" },
+      "text-3": { "role": "neutral", "displayName": "Ash", "canonical": "#8d877e" },
+      "maple": { "role": "primary", "displayName": "Honey Maple", "canonical": "#e0a458", "tonalRamp": ["#1c1307", "#4a3014", "#7a5222", "#ad7735", "#e0a458", "#f0bd7a", "#f7d6a8", "#fdf0dc"] },
+      "maple-hi": { "role": "primary", "displayName": "Maple Light", "canonical": "#f0bd7a" },
+      "on-maple": { "role": "primary", "displayName": "Maple Ink", "canonical": "#1c1307" },
+      "rec": { "role": "tertiary", "displayName": "Record Red", "canonical": "#ff4a3d", "tonalRamp": ["#3a0c09", "#6e1610", "#a82219", "#e0352a", "#ff4a3d", "#ff6f65", "#ff8f85", "#ffd3cf"] },
+      "ok": { "role": "tertiary", "displayName": "Got-it Green", "canonical": "#6fd18f", "tonalRamp": ["#0c2014", "#16402a", "#256a44", "#3d9a63", "#6fd18f", "#86dca2", "#b4ebc5", "#e3f8ea"] },
+      "tape-pink": { "role": "tertiary", "displayName": "Tape Pink (Arms)", "canonical": "#ff6b98" },
+      "tape-yellow": { "role": "tertiary", "displayName": "Tape Yellow (Legs)", "canonical": "#f2d13c" },
+      "tape-cyan": { "role": "tertiary", "displayName": "Tape Cyan (Timing)", "canonical": "#4fc6e3" },
+      "tape-white": { "role": "tertiary", "displayName": "Tape White (Other)", "canonical": "#ece8e1" }
+    },
+    "typographyMeta": {
+      "count": { "displayName": "Count", "purpose": "Count numerals and big numeric readouts only; Archivo 800 at 125% width, tabular." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The DanceZen name only." },
+      "display": { "displayName": "Display", "purpose": "Empty-state headline, normal width." },
+      "headline": { "displayName": "Headline", "purpose": "Screen titles." },
+      "title": { "displayName": "Title", "purpose": "Top bar, sheet, section and card titles." },
+      "body": { "displayName": "Body", "purpose": "Running text." },
+      "label": { "displayName": "Label", "purpose": "Deck and tool labels at 90% width; meta lines." }
+    },
+    "shadows": [
+      { "name": "play-lift", "value": "0 6px 16px rgb(0 0 0 / 0.45)", "purpose": "The Play button only." },
+      { "name": "self-view", "value": "0 8px 24px rgb(0 0 0 / 0.5)", "purpose": "Corner camera floating over the stage." },
+      { "name": "sheet", "value": "0 -12px 40px rgb(0 0 0 / 0.5)", "purpose": "Bottom sheet on phone." },
+      { "name": "sheet-centred", "value": "0 20px 60px rgb(0 0 0 / 0.55)", "purpose": "Centred dialog from 720px." },
+      { "name": "toast", "value": "0 10px 30px rgb(0 0 0 / 0.45)", "purpose": "Toasts." },
+      { "name": "focus-glow", "value": "0 0 0 3px rgb(224 164 88 / 0.22)", "purpose": "Inputs on focus." },
+      { "name": "recording-ring", "value": "inset 0 0 0 3px #ff4a3d", "purpose": "Stage outline while recording." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "The only easing for transitions and entrances." },
+      { "name": "press", "value": "100ms", "purpose": "Scale on press (0.95-0.98)." },
+      { "name": "color", "value": "150ms", "purpose": "Background, border and colour changes." },
+      { "name": "beat", "value": "200ms", "purpose": "Count numeral pulses 1.14 to 1 on each beat." },
+      { "name": "sheet-up", "value": "240ms", "purpose": "Sheet rises 24px and fades in; closes in 160ms ease-in." },
+      { "name": "count-in-pop", "value": "320ms", "purpose": "Count-in numeral pops from 1.25." },
+      { "name": "reduced", "value": "1ms", "purpose": "All animation and transitions collapse under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "max-width: 420px" },
+      { "name": "short-portrait", "value": "portrait and max-height: 740px" },
+      { "name": "short-landscape", "value": "landscape and max-height: 560px" },
+      { "name": "sheet-centred", "value": "min-width: 720px" },
+      { "name": "split", "value": "min-width: 900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Maple fill for the one main action in a cluster.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Add a dance video</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid rgb(255 244 230 / 0.15); background: #242328; color: #f4efe7; font: 600 15px Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1), transform 100ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn-primary { background: #e0a458; border-color: transparent; color: #1c1307; } .ds-btn-primary:hover { background: #f0bd7a; } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Charcoal button with a warm hairline for secondary actions.",
+      "html": "<button class=\"ds-btn2\">Again</button>",
+      "css": ".ds-btn2 { height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid rgb(255 244 230 / 0.15); background: #242328; color: #f4efe7; font: 600 15px Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn2:hover { background: #302f35; } .ds-btn2:active { transform: scale(0.98); } .ds-btn2:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; }"
+    },
+    {
+      "name": "Transport Deck",
+      "kind": "custom",
+      "refersTo": "play",
+      "description": "Record, -8, Play, +8, Flag: big labelled circles around a 72px maple Play.",
+      "html": "<div class=\"ds-deck\"><button class=\"ds-lbl\"><span class=\"ds-disc ds-rec\"></span><span>Record</span></button><button class=\"ds-lbl\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 17l-5-5 5-5M18 17l-5-5 5-5\"/></svg></span><span>&minus;8</span></button><button class=\"ds-play\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"currentColor\"><path d=\"M8 5v14l11-7z\"/></svg></button><button class=\"ds-lbl\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 17l5-5-5-5M6 17l5-5-5-5\"/></svg></span><span>+8</span></button><button class=\"ds-lbl\"><span class=\"ds-disc ds-flag\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4h11l-2 4 2 4H5\"/></svg></span><span>Flag</span></button></div>",
+      "css": ".ds-deck { display: flex; align-items: center; justify-content: space-between; gap: 6px; max-width: 460px; background: #121114; padding: 12px; } .ds-lbl { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; padding: 0; background: none; color: #b5aea4; font: 600 13px Archivo, system-ui, sans-serif; font-stretch: 90%; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-disc { position: relative; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 244 230 / 0.08); background: #242328; color: #f4efe7; transition: transform 100ms cubic-bezier(0.2,0.8,0.2,1); } .ds-lbl:hover .ds-disc { background: #302f35; } .ds-lbl:active .ds-disc { transform: scale(0.95); } .ds-rec::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: #ff4a3d; } .ds-flag { background: #ff6b98; border-color: transparent; color: #2a0a14; } .ds-play { width: 72px; height: 72px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #e0a458; color: #1c1307; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); cursor: pointer; } .ds-play svg { margin-left: 4px; } .ds-play:hover { background: #f0bd7a; } .ds-play:active { transform: scale(0.96); } .ds-play:focus-visible, .ds-lbl:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tool Button",
+      "kind": "button",
+      "refersTo": "tool",
+      "description": "64px practice tool (Speed, Mirror, Loop, Beat, Camera); maple tint when on.",
+      "html": "<div class=\"ds-tools\"><button class=\"ds-tool\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg><span>0.75x</span></button><button class=\"ds-tool\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3\"/></svg><span>Loop</span></button></div>",
+      "css": ".ds-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: 240px; } .ds-tool { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid rgb(255 244 230 / 0.08); border-radius: 14px; background: #1b1a1e; color: #b5aea4; font: 600 13px Archivo, system-ui, sans-serif; font-stretch: 90%; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; } .ds-tool svg { color: #f4efe7; } .ds-tool:hover { border-color: rgb(255 244 230 / 0.15); color: #f4efe7; } .ds-tool[aria-pressed='true'] { background: rgb(224 164 88 / 0.14); border-color: rgb(224 164 88 / 0.5); color: #f0bd7a; } .ds-tool[aria-pressed='true'] svg { color: #e0a458; } .ds-tool:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; }"
+    },
+    {
+      "name": "Count Badge",
+      "kind": "custom",
+      "refersTo": "count-badge",
+      "description": "Wide count numeral over the video; maple on the 1.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-count\"><span class=\"ds-num\">1</span><span class=\"ds-eight\">eight 3</span></div></div>",
+      "css": ".ds-stage { position: relative; width: 320px; height: 180px; border-radius: 16px; background: #000; } .ds-count { position: absolute; top: 12px; right: 12px; min-width: 80px; padding: 6px 12px 8px; display: flex; flex-direction: column; align-items: center; border-radius: 14px; background: rgb(10 9 11 / 0.66); } .ds-num { font: 800 56px/1 Archivo, system-ui, sans-serif; font-stretch: 125%; font-variant-numeric: tabular-nums; color: #e0a458; } .ds-eight { margin-top: 2px; font: 600 13px Archivo, system-ui, sans-serif; color: #b5aea4; }"
+    },
+    {
+      "name": "Count Timeline",
+      "kind": "custom",
+      "refersTo": "count-timeline",
+      "description": "Scrubber laid out in eights: spike-tape strip on each 1, maple for the current eight, tape pins for flags, A/B tape tabs.",
+      "html": "<div class=\"ds-tl\"><span class=\"ds-tl-n\" style=\"left:16px\">1</span><span class=\"ds-tl-n ds-cur\" style=\"left:96px\">2</span><span class=\"ds-tl-n\" style=\"left:176px\">3</span><div class=\"ds-tl-track\"><i class=\"ds-one\" style=\"left:10px\"></i><i class=\"ds-one ds-cur-bg\" style=\"left:90px\"></i><i class=\"ds-one\" style=\"left:170px\"></i><i class=\"ds-loop\"></i><i class=\"ds-pin\" style=\"left:140px\"></i><i class=\"ds-head\"></i></div></div>",
+      "css": ".ds-tl { position: relative; width: 260px; height: 64px; background: #121114; font: 700 13px Archivo, system-ui, sans-serif; font-stretch: 125%; } .ds-tl-n { position: absolute; top: 0; color: #b5aea4; } .ds-tl-n.ds-cur { color: #e0a458; } .ds-tl-track { position: absolute; left: 8px; right: 8px; top: 18px; bottom: 20px; border-radius: 8px; background: #242328; } .ds-one { position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: #b5aea4; opacity: 0.85; } .ds-cur-bg { background: #e0a458; opacity: 1; } .ds-loop { position: absolute; left: 82px; width: 80px; top: 0; bottom: 0; background: rgb(224 164 88 / 0.24); } .ds-pin { position: absolute; top: -8px; bottom: 0; width: 2px; background: #ff6b98; } .ds-pin::before { content: ''; position: absolute; top: 0; left: -4px; width: 10px; height: 12px; border-radius: 2px; background: #ff6b98; } .ds-head { position: absolute; left: 120px; top: -4px; bottom: -4px; width: 2px; background: #f4efe7; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Capsule choice; maple tint when selected. Flag tags carry a tape swatch.",
+      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-chip\" aria-checked=\"true\"><i class=\"ds-tape\" style=\"background:#ff6b98\"></i>Arms</button><button class=\"ds-chip\"><i class=\"ds-tape\" style=\"background:#f2d13c\"></i>Legs</button></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 244 230 / 0.15); background: #242328; color: #f4efe7; font: 560 14px Archivo, system-ui, sans-serif; cursor: pointer; transition: border-color 150ms, background-color 150ms; } .ds-chip:hover { border-color: #8d877e; } .ds-chip[aria-checked='true'] { background: rgb(224 164 88 / 0.14); border-color: #e0a458; color: #f0bd7a; } .ds-chip:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; } .ds-tape { width: 10px; height: 14px; border-radius: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Floor-well field with maple focus.",
+      "html": "<label style=\"display:grid;gap:6px;width:280px;font:560 14px Archivo,system-ui,sans-serif;color:#b5aea4\">Name<input class=\"ds-input\" placeholder=\"Dance name\"></label>",
+      "css": ".ds-input { height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgb(255 244 230 / 0.15); background: #121114; color: #f4efe7; font: 16px Archivo, system-ui, sans-serif; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #8d877e; } .ds-input:focus { outline: none; border-color: #e0a458; box-shadow: 0 0 0 3px rgb(224 164 88 / 0.22); }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Practice / Learn / Takes in a panel trough.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" aria-selected=\"true\">Practice</button><button class=\"ds-tab\">Learn</button><button class=\"ds-tab\">Takes <span style=\"color:#8d877e\">3</span></button></div>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 340px; padding: 4px; border-radius: 14px; background: #1b1a1e; } .ds-tab { height: 40px; border: 0; border-radius: 10px; background: transparent; color: #b5aea4; font: 600 15px Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-tab[aria-selected='true'] { background: #302f35; color: #f4efe7; } .ds-tab:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dance Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Library card: black thumb, title, meta, learn progress.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-thumb\"></div><div class=\"ds-body\"><span class=\"ds-title\">Supernova chorus</span><span class=\"ds-meta\">0:48 · 112 BPM</span></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 280px; overflow: hidden; border-radius: 18px; border: 1px solid rgb(255 244 230 / 0.08); background: #1b1a1e; color: #f4efe7; text-decoration: none; transition: border-color 150ms; } .ds-card:hover { border-color: #8d877e; } .ds-card:focus-visible { outline: 2px solid #e0a458; outline-offset: 2px; } .ds-thumb { aspect-ratio: 16 / 10; background: #000; } .ds-body { display: grid; gap: 6px; padding: 14px 16px 16px; font-family: Archivo, system-ui, sans-serif; } .ds-title { font-size: 18px; font-weight: 700; } .ds-meta { font-size: 14px; color: #b5aea4; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio After Hours",
+    "overview": "A rehearsal studio with the lights half down: marley-black floor, charcoal panels raised off it, a pure black stage where the video plays, honey-maple for anything you press, and spike tape only where it marks something. The app keeps time in counts, not seconds, so the count numerals and the count timeline are the loudest type on screen.\n\nDensity is low and targets are big because the user stands a couple of metres away. The video is always the largest thing on a practice screen; controls sit under it on a phone and in a right-hand column on a laptop.",
+    "keyCharacteristics": [
+      "Warm near-black ground, tonal panels, no light mode.",
+      "One accent (maple) for action and \"now\"; spike-tape colours for meaning only.",
+      "One type family (Archivo variable); its wide 125% cut is reserved for count numerals and the wordmark.",
+      "Drawn 2px line icons, generous radii, 48px minimum controls."
+    ],
+    "rules": [
+      { "name": "The Tape Means Something Rule", "body": "Pink, yellow, cyan, white, green and red each carry one fixed meaning. Never use them as decoration or to make a screen \"colourful\".", "section": "colors" },
+      { "name": "The One Maple Rule", "body": "Maple marks what you press or where you are now. One maple-filled control per cluster (Play, or the primary button); everything else is charcoal.", "section": "colors" },
+      { "name": "The Wide Cut Is for Counting Rule", "body": "Only count numerals, numeric readouts and the wordmark use the 125% cut. Headlines stay at 100%.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Every changing number (times, counts, speeds, BPM, takes) uses tabular figures so it never jitters.", "section": "typography" },
+      { "name": "The Flat Floor Rule", "body": "Panels, cards, tools and rows never cast shadows; they sit on the floor by tone and hairline.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the video the biggest thing on every practice screen, on pure black.",
+      "**Do** label time in counts and eights (−8 / +8, \"eight 3\"), not seconds, wherever a beat grid exists.",
+      "**Do** keep every control at least 44px, primary deck controls 52–72px.",
+      "**Do** use tabular figures for every changing number.",
+      "**Do** draw icons as 2px round-cap line SVGs at 24px (20px in buttons, 16px in chips)."
+    ],
+    "donts": [
+      "**Don't** use tape colours (pink, yellow, cyan, white, green, red) for anything but their fixed meanings.",
+      "**Don't** set headlines or body text in the 125% wide cut; it belongs to counts and the wordmark.",
+      "**Don't** put shadows on panels, cards or tools; depth comes from tone.",
+      "**Don't** add a second accent or a light theme."
+    ]
+  }
+}

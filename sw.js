@@ -1,5 +1,5 @@
 // Offline support: the app shell is cached; your videos live in IndexedDB.
-const VERSION = 'dancezen-v1';
+const VERSION = 'dancezen-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/db.js', './js/settings.js', './js/beat.js', './js/ui.js', './js/icons.js', './js/stage.js',
