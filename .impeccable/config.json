@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T11:08:39.267Z",
+        "reason": "Claude decided: .rec-light blinks only while a take is actually recording, a live state like a camera REC light"
+      }
+    ]
+  }
+}
