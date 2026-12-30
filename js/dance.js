@@ -103,6 +103,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
       <p class="side-hint">Press ? for keyboard shortcuts.</p>
     </div>
     <div class="stage-wrap">
+      <button class="icon-btn full-exit" data-act="fullscreen" aria-label="Leave full screen">${icon('minimize')}</button>
       <div class="stage" data-self="off">
         <div class="stage-ref"><video class="ref-video" playsinline preload="auto"></video>
           <div class="count-badge" hidden><span class="count-num"></span><span class="count-eight"></span></div></div>
@@ -1003,19 +1004,23 @@ export async function mountDance(root, { id, tab = 'practice' }) {
   /* ---------- Full screen ---------- */
 
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  // Where the browser can't put the whole screen full (iPhone), the app fills
+  // the window itself. Apple's video player would drop the zoom and mirror.
+  function setFill(on) {
+    if (on && state.tab === 'takes') setTab('practice');
+    el.classList.toggle('fill', on);
+    paintFullscreen();
+  }
   function toggleFullscreen() {
+    if (el.classList.contains('fill')) { setFill(false); return; }
     if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
       Promise.resolve(req.call(el, { navigationUI: 'hide' })).catch(() => toast('Full screen was blocked. Try again.'));
-    } else if (v.webkitEnterFullscreen) {
-      // iPhone: only the video itself can go full screen. Loops keep running.
-      v.webkitEnterFullscreen();
-      toast('Loops keep running. Mirror and counts show again when you leave full screen.', { timeout: 5000 });
-    } else toast('This browser cannot go full screen. Add DanceZen to your home screen instead.');
+    } else setFill(true);
   }
   function paintFullscreen() {
-    const on = !!fsEl();
+    const on = !!fsEl() || el.classList.contains('fill');
     const b = $(el, '.fs-btn');
     b.innerHTML = icon(on ? 'minimize' : 'maximize');
     b.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
@@ -1081,6 +1086,11 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     }
   });
   $(el, '.tv-pill').addEventListener('click', openTv);
+  // With the controls hidden, a tap on the video plays, pauses or ends a take.
+  stageEl.addEventListener('click', (e) => {
+    if (!el.classList.contains('fill') || e.target.closest('.zoom-edit, .stage-self')) return;
+    if (state.rec) stopTake(); else togglePlay();
+  });
 
   // Self-view can be dragged to any corner on a phone.
   const selfBox = $(el, '.stage-self');
@@ -1113,6 +1123,7 @@ export async function mountDance(root, { id, tab = 'practice' }) {
     else if (k === ']') { if (!state.loop) state.loop = makeLoop(); state.loop.b = Math.max(v.currentTime, state.loop.a + 0.2); renderLoop(); }
     else if (k === 'l' || k === 'L') toggleLoop();
     else if (k === 'f' || k === 'F') toggleFullscreen();
+    else if (k === 'Escape' && el.classList.contains('fill')) setFill(false);
     else if (k === 'm' || k === 'M') $(deck, '[data-act=mirror]').click();
     else if (k === 'c' || k === 'C') { settings.set('click', !settings.get('click')); unlockAudio(); paintTools(); toast(settings.get('click') ? 'Click on' : 'Click off', { timeout: 1200 }); }
     else if (k === 'v' || k === 'V') setCamera(!state.camOn);

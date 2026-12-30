@@ -212,6 +212,20 @@ kbd { font: inherit; font-size: 14px; font-weight: 650; padding: 3px 8px; border
 .dance[data-tab="takes"] .pane-takes { overflow-y: auto; }
 .dance .tv-pill { margin-right: 2px; }
 
+/* Full screen without the browser's help (iPhone): only the video and timeline. */
+.full-exit { display: none; }
+.dance.fill { grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "track"; }
+.dance.fill > .topbar, .dance.fill .tabs, .dance.fill .pane, .dance.fill .side-hint { display: none; }
+.dance.fill .side { display: none; }
+.dance.fill .stage-wrap { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.dance.fill .stage { border-radius: 0; }
+.dance.fill .full-exit {
+  display: inline-flex; position: absolute; z-index: 7; left: 50%; top: calc(10px + env(safe-area-inset-top));
+  transform: translateX(-50%); background: var(--scrim);
+}
+.dance.fill.zooming .full-exit { display: none; }
+.dance.fill .track { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+
 /* ---------- Stage ---------- */
 
 .stage-wrap { position: relative; min-height: 0; padding: 0 12px; }
